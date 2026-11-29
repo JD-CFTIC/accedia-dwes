@@ -2,6 +2,12 @@
 
 Aquí se anota cada reordenación o decisión que cambia el plan, con su motivo. El plan vigente está en `planificacion.md` y el estado de cada sesión, en `seguimiento.csv`. Las entradas van de la más reciente a la más antigua.
 
+## 2026-11-29
+
+### S11 es un día de repaso individual y resolución de dudas, no el simulacro
+- **Qué cambia:** S11 (vie 27 nov) se dedica a que cada alumno repase por su cuenta y a que el profesor resuelva dudas. No hay contenido nuevo ni simulacro de examen.
+- **Motivo:** tras S09 y S10 conviene dar tiempo a asentar lo visto antes del examen de UD03 (semana del 14 de diciembre).
+
 ## 2026-11-25
 
 ### S09 no se terminó en clase; S10 pasa a ser terminar S09 y el cliente en el navegador

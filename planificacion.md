@@ -29,7 +29,7 @@ Este documento recoge el plan de las sesiones y los criterios con los que se rep
 | S08 | lun 23 nov | 2 | Juntar todo en una aplicación | Ninguno: repaso integrador de S01 a S07, explicado por el profesor | El torneo (equipos, sorteo con semilla, dos formas de emparejar) | Ninguna: la actividad pasa a S09 | Impartida; resultó demasiado larga |
 | S09 | mié 25 nov | 2 | Aplicar todo lo visto sin que nadie diga qué anotación usar | Ninguno: actividad integradora con la tabla «requisito → concepto» | Las bicicletas (estación con avisos por app y SMS, alquileres independientes) | Integradora; sin reserva: sobran los proyectos con error del zip | Impartida; no dio tiempo a terminarla, sigue en S10 |
 | S10 | jue 26 nov | 2 | Terminar S09 y verla funcionando | Ninguno: 40 min para terminar la actividad de S09, 10 min de puesta en común y 50 min en que el profesor construye el cliente en el navegador | Las bicicletas de S09 | Ninguna | Impartida por completo |
-| S11 | vie 27 nov | 2 | Comprobar qué domina cada uno | Ninguno: simulacro de examen de UD03 | Prueba escrita y práctica | Ninguna | Propuesta |
+| S11 | vie 27 nov | 2 | Repaso individual y resolución de dudas | Ninguno: sin contenido nuevo | Ninguno | Ninguna | Impartida |
 
 Las horas suman 22 (6 de S01 a S03 y 16 de S04 a S11): son 4 más que las 18 de la programación, que se compensan con una UD04 más corta antes de Navidad. Las sesiones S04 a S11 son una **propuesta pendiente de confirmar**.
 
@@ -66,5 +66,4 @@ La nota de la UD03 es un 80 % de examen (parte escrita y práctica) y un 20 % de
 - Qué actividad lleva cada una de S07 a S09.
 - Fecha de cierre de la 1.ª evaluación.
 - `@Autowired`, `@Service` y `@Repository` se ven en la primera sesión de UD04 (lun 30 nov). La programación didáctica los lista en UD03: hay que corregirla.
-- Si S11 es simulacro de examen o mini proyecto libre en parejas (propuesta: simulacro).
 - Reparto del resto de unidades del módulo.
