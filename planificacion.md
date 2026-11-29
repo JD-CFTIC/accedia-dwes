@@ -54,6 +54,35 @@ La nota de la UD03 es un 80 % de examen (parte escrita y práctica) y un 20 % de
 5. **El número de guías, actividades y soluciones varía por sesión.** Lo fija el planteamiento de cada una.
 6. **El ejemplo cambia cada sesión,** pero la estructura se mantiene, para que el alumno reconozca el patrón.
 
+## UD04. Spring Boot
+
+**Horas:** 27 en la programación (contenidos: qué es Spring Boot, Maven y dependencias, controladores REST, endpoints RESTful). **Reparto:** parte 1, 8 horas antes de Navidad (S01 a S04); parte 2, 19 horas después de las vacaciones. **Hilo conductor:** el Club Pádel Sol (3 pistas, reservas de 1 hora de 10:00 a 21:00; reglas: nombre obligatorio, hora válida y pista libre). **Actividades:** en cada sesión los alumnos repiten lo que se ha mostrado con otro dominio, las salas de ensayo de música (3 salas, bloques de 1 hora por la tarde; reto: capacidad máxima de personas), con un punto de control por sesión.
+
+### Parte 1: antes de Navidad
+
+Primero se ve el controlador con página (`@Controller` y Thymeleaf), porque cierra una aplicación completa que consulta y reserva sin JavaScript. REST llega en la parte 2, como evolución sobre el mismo servicio y repositorio.
+
+| Sesión | Fecha | Horas | Problema | Concepto nuevo | Mini aplicación | Actividad | Estado del plan |
+|---|---|---|---|---|---|---|---|
+| S01 | lun 30 nov | 2 | En UD03 se montaba todo a mano: ¿qué nos quita Boot? | Crear el proyecto Boot desde IntelliJ; `@SpringBootApplication`, `application.properties`; `@Service`, `@Autowired` | Pádel: reglas de reserva, probadas desde `main` | Salas de ensayo: clases y servicio con las reglas | Propuesta |
+| S02 | mié 2 dic | 2 | ¿De dónde sale cada librería y dónde se guardan las reservas? | `pom.xml`, padre, starters, servidor embebido; `@Repository` | Pádel: servicio y repositorio, con el servidor arrancado | Salas de ensayo: repositorio y starters | Propuesta |
+| S03 | jue 3 dic | 2 | El servidor está en marcha pero nadie atiende `/` | `@Controller`, `@GetMapping`, `Model`, Thymeleaf (`th:each`, `th:text`) | Pádel: página con pistas y horas libres | Salas de ensayo: controlador y página | Propuesta |
+| S04 | vie 4 dic | 2 | Solo se puede mirar, no reservar | `@PostMapping`, `@RequestParam`, formulario, `th:if` | Pádel: reservar desde la página, con mensaje de «ocupada» | Salas de ensayo: formulario de reserva | Propuesta |
+
+**Java de primero:** la regla de UD03 sigue vigente (todo elemento de Java o de Spring se explica la primera vez que aparece, qué hace y para qué lo usamos, como se hizo con `Collections.shuffle`). Se usa el Java más básico posible (listas, `for`, `if`, excepciones) y, si hace falta algo más (`LocalTime`, `Optional`, `stream`), se explica al aparecer. Lo mismo vale para HTML y Thymeleaf.
+
+**Por qué Spring Boot ayuda (eje de S01):** sin rehacer nada, se explica el recorrido de Java sin framework a Spring y de Spring a Spring Boot comparando con lo que los alumnos ya han escrito en UD03: los objetos con `new` a mano (S01), el contenedor, el `pom.xml` con cada librería y su versión, `@PropertySource` y el servidor web escrito a mano (S10). Para cada cosa se dice qué había que escribir y qué hace Boot por nosotros. Se explica todo sin dar nada por sabido.
+
+**Tres miniejemplos en S01:** el mismo proyecto mínimo (el starter básico y un `main` que escribe una línea) se crea de tres formas: con el generador de IntelliJ (`New Project > Spring Boot`), con start.spring.io (web) abriéndolo después en IntelliJ, y con VS Code y la extensión de Spring Boot. El proyecto del pádel se sigue desarrollando en IntelliJ. En S02 los starters se añaden a mano en el `pom.xml` y se recarga Maven.
+
+Si S04 va justa, el mensaje de error pasa a enero. Si S01 queda densa, `@Repository` pasa a S02, que ya lo lleva.
+
+### Parte 2: después de Navidad (19 h)
+
+Controladores REST (`@RestController`, que une `@Controller` y `@ResponseBody`), `@PostMapping` con JSON, `@PathVariable`, `@RequestBody`, PUT y DELETE, códigos HTTP y errores, el cliente web de S10 sobre la API, un proyecto de API completo y la prueba final de la unidad.
+
+**Carpetas en Drive:** `UD04_Spring_Boot_Parte1` y `UD04_Spring_Boot_Parte2`. La numeración de sesiones continúa dentro de la unidad (la parte 2 empieza en S05).
+
 ## Ideas para más adelante
 
 - **Cliente en el navegador (S10, últimos 50 minutos):** lo construye el profesor en directo sobre el proyecto de las bicicletas: una página con HTML, CSS y JavaScript en ficheros separados que pide datos a la aplicación Spring, con un servidor HTTP que arranca como bean (el que trae Java, sin Spring Boot). La guía tiene 6 pasos y un zip de 5 puntos de control probados; el guion del profesor reparte los 50 minutos e incluye recortes y tabla de fallos. Sin persistencia (la flota vive en memoria). En S09 no dio tiempo a terminar la actividad (unos casi terminan, otros les falta poco).

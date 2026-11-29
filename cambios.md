@@ -4,6 +4,13 @@ Aquí se anota cada reordenación o decisión que cambia el plan, con su motivo.
 
 ## 2026-11-29
 
+### UD04: 8 horas antes de Navidad con pádel y Thymeleaf; REST en enero
+- **Qué cambia:** UD04 (27 h en la programación) se parte en dos partes. La parte 1 (30 nov a 4 dic, 8 h) usa un club de pádel como hilo: Spring Boot y `application.properties`, `@Service`, `@Autowired`, Maven, starters y `@Repository`, `@Controller` con Thymeleaf y reservar con `@PostMapping`. La parte 2 (19 h, después de Navidad) trae los controladores REST, el JSON, el cliente de S10 y la prueba final. En cada sesión los alumnos repiten lo mostrado con las salas de ensayo. En Drive habrá dos carpetas, `UD04_Spring_Boot_Parte1` y `UD04_Spring_Boot_Parte2`.
+- **Motivo:** solo caben 8 horas antes de Navidad (la semana del 7 se repasa UD03 y la del 14 es el examen). Con `@Controller` y Thymeleaf se cierra una aplicación completa que consulta y reserva, sin JavaScript, y REST llega después como evolución sobre el mismo servicio. Se descartó seguir con las bicicletas para variar de contexto.
+- **Eje de S01:** explicar bien por qué Spring Boot ayuda, sin dar nada por sabido y sin rehacer código: se compara con lo ya escrito en UD03 (`new` a mano, contenedor, `pom.xml` con versiones, `@PropertySource`, servidor a mano) y se dice qué hace Boot por nosotros.
+- **Tres miniejemplos en S01:** se crea el mismo proyecto mínimo con el generador de IntelliJ, con start.spring.io (abierto después en IntelliJ) y con VS Code. El proyecto del pádel sigue en IntelliJ.
+- **Nota:** Thymeleaf no figura en la programación, que habla de controladores REST; se cubre en la parte 2.
+
 ### S11 es un día de repaso individual y resolución de dudas, no el simulacro
 - **Qué cambia:** S11 (vie 27 nov) se dedica a que cada alumno repase por su cuenta y a que el profesor resuelva dudas. No hay contenido nuevo ni simulacro de examen.
 - **Motivo:** tras S09 y S10 conviene dar tiempo a asentar lo visto antes del examen de UD03 (semana del 14 de diciembre).

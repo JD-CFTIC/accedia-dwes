@@ -79,6 +79,7 @@ Entorno servidor 2DAW/
 | Zip | Mismo nombre que su guía o solución | `UD03_S03_01_guia_pagos_20261113.zip` |
 
 - El número de sesión se cuenta **dentro de la unidad** (S01, S02…).
+- Una unidad larga puede dividirse en **partes** con una carpeta cada una (`UD04_Spring_Boot_Parte1`, `UD04_Spring_Boot_Parte2`); la numeración de sesiones sigue siendo continua dentro de la unidad.
 - La fecha es la de **impartición**.
 - El orden (`01`, `02`, `03`…) numera **todos los ficheros de la sesión** en el orden en que se usan en clase, sea cual sea su tipo. Como el número de materiales varía, la numeración llega hasta donde haga falta (`01` guía, `02` actividad, `03` solución, `04` otra actividad…). El zip comparte el número de su guía o solución.
 - Tipos: `guia`, `actividad`, `solucion`. El tema distingue entre varios del mismo tipo (`02_actividad_gimnasio`, `04_actividad_playlist`).
