@@ -57,6 +57,8 @@ Lo que va antes de la primera sección es el preámbulo. La sección `cierre` ll
 | `@@err:etapa@@` | Solo la línea `Exception` y la `Caused by`, sin rutas temporales. Falla si la etapa no da error |
 | `@@res:etapa/fichero@@` | El contenido de un fichero de recursos (por ejemplo un `.properties`) |
 
+**Proyectos de Spring Boot.** Si la configuración de `zip.py` lleva la clave `"boot": "4.2.0"` (la versión de Spring Boot), cada proyecto del zip usa el padre `spring-boot-starter-parent`, el `spring-boot-starter` y el plugin de Maven de Spring Boot, en lugar de las dependencias de Spring Framework. Los `.html`, `.css` y `.js` van a `static/`.
+
 **Ficheros de recursos.** Los ficheros que no son `.java` de `RAIZ/src/<etapa>/` (por ejemplo `tienda.properties`) se copian a `RAIZ/limpio/<etapa>/` y se ponen en el classpath al ejecutar la etapa. `zip.py` los copia a `src/main/resources` de cada proyecto. Una etapa sin fichero (para enseñar el error de fichero que falta) simplemente no lo lleva.
 
 **4. Generar el documento:**

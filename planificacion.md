@@ -64,8 +64,8 @@ Primero se ve el controlador con página (`@Controller` y Thymeleaf), porque cie
 
 | Sesión | Fecha | Horas | Problema | Concepto nuevo | Mini aplicación | Actividad | Estado del plan |
 |---|---|---|---|---|---|---|---|
-| S01 | lun 30 nov | 2 | En UD03 se montaba todo a mano: ¿qué nos quita Boot? | Crear el proyecto Boot desde IntelliJ; `@SpringBootApplication`, `application.properties`; `@Service`, `@Autowired` | Pádel: reglas de reserva, probadas desde `main` | Salas de ensayo: clases y servicio con las reglas | Propuesta |
-| S02 | mié 2 dic | 2 | ¿De dónde sale cada librería y dónde se guardan las reservas? | `pom.xml`, padre, starters, servidor embebido; `@Repository` | Pádel: servicio y repositorio, con el servidor arrancado | Salas de ensayo: repositorio y starters | Propuesta |
+| S01 | lun 30 nov | 2 | En UD03 se montaba todo a mano: ¿qué nos quita Boot? | Crear el proyecto Boot desde IntelliJ; `@SpringBootApplication`, `application.properties`, `@Value`; `@Service` | Pádel: reglas de reserva, probadas desde `main` | Salas de ensayo: repetir el pádel (clases, servicio, datos en el fichero) y reto | Material listo (guía + zip, actividad, solución + zip, guion) |
+| S02 | mié 2 dic | 2 | ¿De dónde sale cada librería y dónde se guardan las reservas? | `pom.xml`, padre, starters, servidor embebido; `@Repository`, `@Autowired` | Pádel: servicio y repositorio, con el servidor arrancado | Salas de ensayo: repositorio y starters | Propuesta |
 | S03 | jue 3 dic | 2 | El servidor está en marcha pero nadie atiende `/` | `@Controller`, `@GetMapping`, `Model`, Thymeleaf (`th:each`, `th:text`) | Pádel: página con pistas y horas libres | Salas de ensayo: controlador y página | Propuesta |
 | S04 | vie 4 dic | 2 | Solo se puede mirar, no reservar | `@PostMapping`, `@RequestParam`, formulario, `th:if` | Pádel: reservar desde la página, con mensaje de «ocupada» | Salas de ensayo: formulario de reserva | Propuesta |
 
@@ -94,5 +94,5 @@ Controladores REST (`@RestController`, que une `@Controller` y `@ResponseBody`),
 - Confirmar el plan de las sesiones S04 a S09.
 - Qué actividad lleva cada una de S07 a S09.
 - Fecha de cierre de la 1.ª evaluación.
-- `@Autowired`, `@Service` y `@Repository` se ven en la primera sesión de UD04 (lun 30 nov). La programación didáctica los lista en UD03: hay que corregirla.
+- `@Service` (S01 de UD04, lun 30 nov), `@Repository` y `@Autowired` (S02) se ven en UD04. La programación didáctica los lista en UD03: hay que corregirla.
 - Reparto del resto de unidades del módulo.

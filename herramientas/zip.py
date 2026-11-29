@@ -3,7 +3,7 @@
 Uso:
     python3 -I zip.py CONFIG.json RAIZ [--classpath CLASSPATH.txt --main es.accedia.paquete.Aplicacion]
 
-- CONFIG.json: ver ejemplo/zip-config.json.
+- CONFIG.json: ver ejemplo/zip-config.json. Con la clave "boot" (por ejemplo "4.2.0") el proyecto lleva el padre de Spring Boot y el starter básico en lugar de spring-context.
 - RAIZ:        carpeta de trabajo; usa RAIZ/limpio/<etapa>/ (lo genera render.py) y escribe en RAIZ/zipproj/.
 - Con --classpath y --main, compila y ejecuta cada proyecto antes de empaquetar y enseña la salida.
 
@@ -68,6 +68,50 @@ POM = """<?xml version="1.0" encoding="UTF-8"?>
 """
 
 
+POM_BOOT = """<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- El padre: decide la versión de cada librería de Spring, así que en las dependencias no la escribimos -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>@@BOOT@@</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>es.accedia</groupId>
+    <artifactId>@@ARTIFACT@@</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>@@ARTIFACT@@</name>
+
+    <properties>
+        <java.version>21</java.version>
+    </properties>
+
+    <dependencies>
+        <!-- El starter básico: trae Spring (el contenedor), el registro de mensajes y la configuración automática -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Permite arrancar el proyecto con Maven y empaquetarlo -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>
+"""
+
+
 def doc_de(clase, etapa):
     d = cfg["docs"][clase]
     if "*" in d:
@@ -85,7 +129,10 @@ for proyecto, etapa in cfg["proyectos"].items():
     base = destino / proyecto
     java = base / "src/main/java" / paquete_ruta
     java.mkdir(parents=True)
-    pom = POM.replace("@@ARTIFACT@@", cfg["artifactId"]).replace("@@SPRING@@", cfg.get("spring", "7.0.9"))
+    if cfg.get("boot"):
+        pom = POM_BOOT.replace("@@ARTIFACT@@", cfg["artifactId"]).replace("@@BOOT@@", cfg["boot"])
+    else:
+        pom = POM.replace("@@ARTIFACT@@", cfg["artifactId"]).replace("@@SPRING@@", cfg.get("spring", "7.0.9"))
     extra = ""
     for e in cfg.get("extras", {}).get(proyecto, []):
         grupo, artefacto, version = e["coordenadas"].split(":")
@@ -95,7 +142,7 @@ for proyecto, etapa in cfg["proyectos"].items():
     (base / "pom.xml").write_text(pom, encoding="utf-8")
     for f in sorted((raiz / "limpio" / etapa).glob("*.java")):
         lineas = f.read_text(encoding="utf-8").split("\n")
-        i = next(k for k, l in enumerate(lineas) if l.startswith("@Component") or l.startswith("public "))
+        i = next(k for k, l in enumerate(lineas) if l.startswith(("@Component", "@Service", "@SpringBootApplication", "public ")))
         texto = doc_de(f.stem, etapa)
         if texto is None:
             raise SystemExit(f"Falta el comentario de {f.stem} en la etapa {etapa}")
@@ -117,7 +164,8 @@ for proyecto, etapa in cfg["proyectos"].items():
             fuentes = [str(p) for p in java.glob("*.java")]
             subprocess.run(["javac", "-encoding", "UTF-8", "-parameters", "-cp", cp, "-d", tmp, *fuentes],
                            check=True, capture_output=True)
-            shutil.copytree(base / "src/main/resources", tmp, dirs_exist_ok=True)
+            if (base / "src/main/resources").exists():
+                shutil.copytree(base / "src/main/resources", tmp, dirs_exist_ok=True)
             r = subprocess.run(["java", "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8",
                                 "-cp", f"{tmp}:{cp}", principal], capture_output=True, text=True)
         lineas = [l for l in (r.stdout + r.stderr).splitlines()
