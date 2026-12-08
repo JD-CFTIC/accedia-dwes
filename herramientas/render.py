@@ -22,6 +22,7 @@ Marcadores de la plantilla:
 - @@res:etapa/fichero@@             un fichero que no es .java (por ejemplo un .properties), tal cual, en un bloque de código
 
 Los ficheros que no son .java de src/<etapa>/ son recursos: se copian a limpio/<etapa>/ y se ponen en el classpath al ejecutar.
+Si el programa no termina (por ejemplo, arranca un servidor web), se corta a los 20 segundos y se usa la salida escrita hasta entonces.
 
 Comprobación de la estructura de los pasos (se salta con --sin-comprobar). En cada «Paso N» (títulos que
 empiezan por «## Paso» o «### Paso») que tenga trozos de código (@@frag@@):
@@ -105,10 +106,16 @@ def ejecutar(directorio):
                        check=True, capture_output=True)
         for f in recursos(directorio):
             shutil.copy(f, tmp)
-        r = subprocess.run(["java", "-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8",
-                            "-Dstderr.encoding=UTF-8", "-cp", f"{tmp}:{cp}", principal],
-                           capture_output=True, text=True)
-    return [l for l in (r.stdout + r.stderr).splitlines()
+        orden = ["java", "-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8",
+                 "-Dstderr.encoding=UTF-8", "-cp", f"{tmp}:{cp}", principal]
+        try:
+            r = subprocess.run(orden, capture_output=True, text=True, timeout=20)
+            texto = r.stdout + r.stderr
+        except subprocess.TimeoutExpired as e:
+            # Un programa con servidor web no termina: se corta a los 20 s y se usa lo que haya escrito
+            partes = [e.stdout or "", e.stderr or ""]
+            texto = "".join(x.decode("utf-8", "replace") if isinstance(x, bytes) else x for x in partes)
+    return [l for l in texto.splitlines()
             if not l.startswith("Picked up JAVA_TOOL_OPTIONS")]
 
 

@@ -60,14 +60,14 @@ La nota de la UD03 es un 80 % de examen (parte escrita y práctica) y un 20 % de
 
 ### Parte 1: antes de Navidad
 
-Primero se ve el controlador con página (`@Controller` y Thymeleaf), porque cierra una aplicación completa que consulta y reserva sin JavaScript. REST llega en la parte 2, como evolución sobre el mismo servicio y repositorio.
+S03 y S04 se dedicaron a repasar `@Autowired` y la separación entre servicio y repositorio, así que **`@Controller` con Thymeleaf y el formulario con `@PostMapping` pasan a enero**, al principio de la parte 2, antes de REST. REST sigue siendo una evolución sobre el mismo servicio y repositorio.
 
 | Sesión | Fecha | Horas | Problema | Concepto nuevo | Mini aplicación | Actividad | Estado del plan |
 |---|---|---|---|---|---|---|---|
-| S01 | lun 30 nov | 2 | En UD03 se montaba todo a mano: ¿qué nos quita Boot? | Crear el proyecto Boot desde IntelliJ; `@SpringBootApplication`, `application.properties`, `@Value`; `@Service` | Pádel: reglas de reserva, probadas desde `main` | Salas de ensayo: repetir el pádel (clases, servicio, datos en el fichero) y reto | Material listo (guía + zip, actividad, solución + zip, guion) |
-| S02 | mié 2 dic | 2 | ¿De dónde sale cada librería y dónde se guardan las reservas? | `pom.xml`, padre, starters, servidor embebido; `@Repository`, `@Autowired` | Pádel: servicio y repositorio, con el servidor arrancado | Salas de ensayo: repositorio y starters | Propuesta |
-| S03 | jue 3 dic | 2 | El servidor está en marcha pero nadie atiende `/` | `@Controller`, `@GetMapping`, `Model`, Thymeleaf (`th:each`, `th:text`) | Pádel: página con pistas y horas libres | Salas de ensayo: controlador y página | Propuesta |
-| S04 | vie 4 dic | 2 | Solo se puede mirar, no reservar | `@PostMapping`, `@RequestParam`, formulario, `th:if` | Pádel: reservar desde la página, con mensaje de «ocupada» | Salas de ensayo: formulario de reserva | Propuesta |
+| S01 | lun 30 nov | 2 | En UD03 se montaba todo a mano: ¿qué nos quita Boot? | Crear el proyecto Boot desde IntelliJ; `@SpringBootApplication`, `application.properties`, `@Value`; `@Service` | Pádel: reglas de reserva, probadas desde `main` | Salas de ensayo: repetir el pádel (clases, servicio, datos en el fichero) y reto | Impartida |
+| S02 | mié 2 dic | 2 | ¿De dónde sale cada librería y dónde se guardan las reservas? | `pom.xml`, padre, starters, servidor embebido; `@Repository`, `@Autowired` | Pádel: servicio y repositorio, con el servidor arrancado | Salas de ensayo: repositorio y starters | Impartida; material en Drive (guía + zip, actividad, solución + zip, guion) |
+| S03 | jue 3 dic | 2 | `@Autowired` no quedó claro en S02 | Repaso: explicar `@Autowired` otra vez, con más calma | Sin material nuevo | Sin actividad | Impartida (repaso) |
+| S04 | vie 4 dic | 2 | Tampoco quedó clara la separación entre servicio y repositorio | Repaso de `@Service`, `@Repository` y `@Autowired`, sin concepto nuevo | Tienda de bicis (no pádel): servicio con repositorio | La actividad de S02 (salas de ensayo), en clase o en casa | Material listo (guía + zip, guion) |
 
 **Java de primero:** la regla de UD03 sigue vigente (todo elemento de Java o de Spring se explica la primera vez que aparece, qué hace y para qué lo usamos, como se hizo con `Collections.shuffle`). Se usa el Java más básico posible (listas, `for`, `if`, excepciones) y, si hace falta algo más (`LocalTime`, `Optional`, `stream`), se explica al aparecer. Lo mismo vale para HTML y Thymeleaf.
 
@@ -94,5 +94,5 @@ Controladores REST (`@RestController`, que une `@Controller` y `@ResponseBody`),
 - Confirmar el plan de las sesiones S04 a S09.
 - Qué actividad lleva cada una de S07 a S09.
 - Fecha de cierre de la 1.ª evaluación.
-- `@Service` (S01 de UD04, lun 30 nov), `@Repository` y `@Autowired` (S02) se ven en UD04. La programación didáctica los lista en UD03: hay que corregirla.
+- `@Service` (S01 de UD04, lun 30 nov), `@Repository` y `@Autowired` (S02, con repaso en S03 y S04) se ven en UD04. La programación didáctica los lista en UD03: hay que corregirla.
 - Reparto del resto de unidades del módulo.

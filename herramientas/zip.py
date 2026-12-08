@@ -10,6 +10,9 @@ Uso:
 Los ficheros que no son .java de RAIZ/limpio/<etapa>/ (por ejemplo un .properties) son recursos: van a src/main/resources y
 se ponen en el classpath al ejecutar. Los .html van a static/, los .css a static/css y los .js a static/js.
 
+Con la clave "starters" ({"proyecto": [{"artefacto": "spring-boot-starter-webmvc", "comentario": "..."}]}) un proyecto Boot añade
+starters de Spring Boot, sin versión (la decide el padre).
+
 Cada proyecto es un proyecto Maven independiente, con su pom.xml. Si un proyecto necesita otra librería, se
 declara en config["extras"] ({"proyecto": [{"coordenadas": "grupo:artefacto:version", "comentario": "..."}]}). El comentario de cabecera de cada clase
 sale de config["docs"]: para cada clase, un texto por etapa (o «*» para todas). Si una clase no tiene texto
@@ -138,11 +141,14 @@ for proyecto, etapa in cfg["proyectos"].items():
         grupo, artefacto, version = e["coordenadas"].split(":")
         extra += f"\n        <!-- {e['comentario']} -->\n        <dependency>\n            <groupId>{grupo}</groupId>\n"
         extra += f"            <artifactId>{artefacto}</artifactId>\n            <version>{version}</version>\n        </dependency>\n"
+    for s in cfg.get("starters", {}).get(proyecto, []):
+        extra += f"\n        <!-- {s['comentario']} -->\n        <dependency>\n            <groupId>org.springframework.boot</groupId>\n"
+        extra += f"            <artifactId>{s['artefacto']}</artifactId>\n        </dependency>\n"
     pom = pom.replace("    </dependencies>", extra.rstrip("\n") + "\n    </dependencies>" if extra else "    </dependencies>")
     (base / "pom.xml").write_text(pom, encoding="utf-8")
     for f in sorted((raiz / "limpio" / etapa).glob("*.java")):
         lineas = f.read_text(encoding="utf-8").split("\n")
-        i = next(k for k, l in enumerate(lineas) if l.startswith(("@Component", "@Service", "@SpringBootApplication", "public ")))
+        i = next(k for k, l in enumerate(lineas) if l.startswith(("@Component", "@Service", "@Repository", "@SpringBootApplication", "public ")))
         texto = doc_de(f.stem, etapa)
         if texto is None:
             raise SystemExit(f"Falta el comentario de {f.stem} en la etapa {etapa}")
@@ -166,9 +172,15 @@ for proyecto, etapa in cfg["proyectos"].items():
                            check=True, capture_output=True)
             if (base / "src/main/resources").exists():
                 shutil.copytree(base / "src/main/resources", tmp, dirs_exist_ok=True)
-            r = subprocess.run(["java", "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8",
-                                "-cp", f"{tmp}:{cp}", principal], capture_output=True, text=True)
-        lineas = [l for l in (r.stdout + r.stderr).splitlines()
+            try:
+                r = subprocess.run(["java", "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8",
+                                    "-cp", f"{tmp}:{cp}", principal], capture_output=True, text=True, timeout=20)
+                texto = r.stdout + r.stderr
+            except subprocess.TimeoutExpired as e:
+                # Programa con servidor web: se corta a los 20 s y se usa lo escrito hasta entonces
+                partes = [e.stdout or "", e.stderr or ""]
+                texto = "".join(x.decode("utf-8", "replace") if isinstance(x, bytes) else x for x in partes)
+        lineas = [l for l in texto.splitlines()
                   if l and not l.startswith(("Picked up", "\tat ", "\t..."))]
         print(f"== {proyecto}")
         for l in lineas[:6]:

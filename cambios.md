@@ -2,6 +2,15 @@
 
 Aquí se anota cada reordenación o decisión que cambia el plan, con su motivo. El plan vigente está en `planificacion.md` y el estado de cada sesión, en `seguimiento.csv`. Las entradas van de la más reciente a la más antigua.
 
+## 2026-12-04
+
+### UD04: S03 y S04 se dedican a repasar; el controlador pasa a enero
+- **Qué cambia:** S03 (jue 3 dic) se usó para volver a explicar `@Autowired`. S04 (vie 4 dic) es un repaso de servicio y repositorio con una tienda de bicis, sin concepto nuevo. `@Controller` con Thymeleaf y el formulario con `@PostMapping` pasan a enero, al principio de la parte 2, antes de REST.
+- **Motivo:** en S02 no quedaron claros `@Autowired` ni la separación entre servicio (decide las reglas) y repositorio (guarda y busca). Se prefiere asentar antes que acelerar (criterio 2 de `planificacion.md`), y la semana del 7 de diciembre tiene festivos y repaso de UD03, y la del 14 el examen.
+- **Material de S02 (en Drive):** guía de 5 puntos de control (starters, puerto, repositorio y servicio con repositorio), actividad de las salas de ensayo, solución con 6 proyectos (el último, con reto) y guion del profesor.
+- **Material de S04 (en Drive):** guía de repaso de 6 pasos con zip de 2 puntos de control y guion del profesor (solo para él), con el reparto de las 2 h.
+- **Herramientas:** `render.py` y `zip.py` cortan a los 20 s los programas con servidor web; `zip.py` admite la clave `starters` y reconoce `@Repository`; el `LEEME` avisa de repetir `render.py` antes de `zip.py` si cambian las fuentes.
+
 ## 2026-11-29
 
 ### UD04: 8 horas antes de Navidad con pádel y Thymeleaf; REST en enero

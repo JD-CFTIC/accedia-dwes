@@ -59,6 +59,12 @@ Lo que va antes de la primera sección es el preámbulo. La sección `cierre` ll
 
 **Proyectos de Spring Boot.** Si la configuración de `zip.py` lleva la clave `"boot": "4.2.0"` (la versión de Spring Boot), cada proyecto del zip usa el padre `spring-boot-starter-parent`, el `spring-boot-starter` y el plugin de Maven de Spring Boot, en lugar de las dependencias de Spring Framework. Los `.html`, `.css` y `.js` van a `static/`.
 
+Con la clave `"starters"` se añaden starters de Spring Boot a un proyecto concreto, sin versión: `{"proyecto": [{"artefacto": "spring-boot-starter-webmvc", "comentario": "..."}]}`.
+
+**Servidor web.** Si el programa no termina (arranca un servidor), `render.py` y `zip.py` lo cortan a los 20 segundos y usan la salida escrita hasta entonces.
+
+**Orden.** `zip.py` usa `RAIZ/limpio/`, que genera `render.py`: si cambian las fuentes, hay que ejecutar `render.py` otra vez antes de `zip.py`.
+
 **Ficheros de recursos.** Los ficheros que no son `.java` de `RAIZ/src/<etapa>/` (por ejemplo `tienda.properties`) se copian a `RAIZ/limpio/<etapa>/` y se ponen en el classpath al ejecutar la etapa. `zip.py` los copia a `src/main/resources` de cada proyecto. Una etapa sin fichero (para enseñar el error de fichero que falta) simplemente no lo lleva.
 
 **4. Generar el documento:**
