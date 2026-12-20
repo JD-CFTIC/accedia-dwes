@@ -10,6 +10,8 @@ Uso:
 Los ficheros que no son .java de RAIZ/limpio/<etapa>/ (por ejemplo un .properties) son recursos: van a src/main/resources y
 se ponen en el classpath al ejecutar. Los .html van a static/, los .css a static/css y los .js a static/js.
 
+Con la clave "plantillas" (lista de nombres de fichero .html) esos ficheros van a templates/ (plantillas de Thymeleaf) en lugar de static/.
+
 Con la clave "starters" ({"proyecto": [{"artefacto": "spring-boot-starter-webmvc", "comentario": "..."}]}) un proyecto Boot añade
 starters de Spring Boot, sin versión (la decide el padre).
 
@@ -163,6 +165,8 @@ for proyecto, etapa in cfg["proyectos"].items():
         for f in recursos:
             # Los .html, .css y .js de una web van a static/ (los .css a static/css, los .js a static/js)
             sub = {".html": "static", ".css": "static/css", ".js": "static/js"}.get(f.suffix, "")
+            if f.name in cfg.get("plantillas", []):
+                sub = "templates"
             (base / "src/main/resources" / sub).mkdir(parents=True, exist_ok=True)
             shutil.copy(f, base / "src/main/resources" / sub / f.name)
     if cp:

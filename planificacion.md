@@ -30,6 +30,8 @@ Este documento recoge el plan de las sesiones y los criterios con los que se rep
 | S09 | mié 25 nov | 2 | Aplicar todo lo visto sin que nadie diga qué anotación usar | Ninguno: actividad integradora con la tabla «requisito → concepto» | Las bicicletas (estación con avisos por app y SMS, alquileres independientes) | Integradora; sin reserva: sobran los proyectos con error del zip | Impartida; no dio tiempo a terminarla, sigue en S10 |
 | S10 | jue 26 nov | 2 | Terminar S09 y verla funcionando | Ninguno: 40 min para terminar la actividad de S09, 10 min de puesta en común y 50 min en que el profesor construye el cliente en el navegador | Las bicicletas de S09 | Ninguna | Impartida por completo |
 | S11 | vie 27 nov | 2 | Repaso individual y resolución de dudas | Ninguno: sin contenido nuevo | Ninguno | Ninguna | Impartida |
+| S12 | mié 9 y jue 10 dic | 4 | Repasar la UD03 antes del examen | Ninguno: repaso | Ejercicios de repaso | Test de repaso y ejercicios de repaso | Impartida |
+| EX | lun 14 dic | 2 | Examen de la UD03 | Ninguno | Test y tres ejercicios | Ninguna | Impartida; corregido |
 
 Las horas suman 22 (6 de S01 a S03 y 16 de S04 a S11): son 4 más que las 18 de la programación, que se compensan con una UD04 más corta antes de Navidad. Las sesiones S04 a S11 son una **propuesta pendiente de confirmar**.
 
@@ -42,6 +44,7 @@ Las horas suman 22 (6 de S01 a S03 y 16 de S04 a S11): son 4 más que las 18 de 
 | 7 y 8 dic | Festivos (lunes y martes) | 0 |
 | 9 a 11 dic | Repaso de la UD03 (miércoles, jueves y viernes) | 6 |
 | Semana del 14 dic | Examen de la UD03, solo hay 2 horas esa semana | 2 |
+| 18 y 21 dic | UD04: S05 (vie 18) y S06 (lun 21) | 4 |
 
 La nota de la UD03 es un 80 % de examen (parte escrita y práctica) y un 20 % de test en la plataforma. La UD05 no empieza antes de Navidad.
 
@@ -60,7 +63,7 @@ La nota de la UD03 es un 80 % de examen (parte escrita y práctica) y un 20 % de
 
 ### Parte 1: antes de Navidad
 
-S03 y S04 se dedicaron a repasar `@Autowired` y la separación entre servicio y repositorio, así que **`@Controller` con Thymeleaf y el formulario con `@PostMapping` pasan a enero**, al principio de la parte 2, antes de REST. REST sigue siendo una evolución sobre el mismo servicio y repositorio.
+S03 y S04 se dedicaron a repasar `@Autowired` y la separación entre servicio y repositorio, así que **`@Controller` con Thymeleaf y el formulario con `@PostMapping` pasan a enero**, al principio de la parte 2, antes de REST. Después se recuperó `@Controller` con Thymeleaf: se dio el viernes 18 dic (S05) y el lunes 21 dic (S06) se hizo una actividad con las salas de ensayo. El formulario con `@PostMapping` queda para la sesión siguiente. REST sigue siendo una evolución sobre el mismo servicio y repositorio.
 
 | Sesión | Fecha | Horas | Problema | Concepto nuevo | Mini aplicación | Actividad | Estado del plan |
 |---|---|---|---|---|---|---|---|
@@ -68,6 +71,8 @@ S03 y S04 se dedicaron a repasar `@Autowired` y la separación entre servicio y 
 | S02 | mié 2 dic | 2 | ¿De dónde sale cada librería y dónde se guardan las reservas? | `pom.xml`, padre, starters, servidor embebido; `@Repository`, `@Autowired` | Pádel: servicio y repositorio, con el servidor arrancado | Salas de ensayo: repositorio y starters | Impartida; material en Drive (guía + zip, actividad, solución + zip, guion) |
 | S03 | jue 3 dic | 2 | `@Autowired` no quedó claro en S02 | Repaso: explicar `@Autowired` otra vez, con más calma | Sin material nuevo | Sin actividad | Impartida (repaso) |
 | S04 | vie 4 dic | 2 | Tampoco quedó clara la separación entre servicio y repositorio | Repaso de `@Service`, `@Repository` y `@Autowired`, sin concepto nuevo | Tienda de bicis (no pádel): servicio con repositorio | La actividad de S02 (salas de ensayo), en clase o en casa | Impartida (repaso); material en Drive (guía + zip, guion) |
+| S05 | vie 18 dic | 2 | ¿Cómo ve la socia las reservas en el navegador? | `@Controller`, `@GetMapping`, `Model`, Thymeleaf (`th:text`, `th:each`) | Pádel: página de reservas con tabla | Ninguna: poca asistencia, la guía la explicó el profesor | Impartida; material en Drive (guía + zip y presentación) |
+| S06 | lun 21 dic | 2 | Asentar lo de S05 con otro dominio | Ninguno: resumen de S05 y actividad | Salas de ensayo: página `/ensayos` con tabla | Salas de ensayo (reto: página `/horario`) | Material en Drive (resumen, actividad + zip, solución + zip) |
 
 **Java de primero:** la regla de UD03 sigue vigente (todo elemento de Java o de Spring se explica la primera vez que aparece, qué hace y para qué lo usamos, como se hizo con `Collections.shuffle`). Se usa el Java más básico posible (listas, `for`, `if`, excepciones) y, si hace falta algo más (`LocalTime`, `Optional`, `stream`), se explica al aparecer. Lo mismo vale para HTML y Thymeleaf.
 
