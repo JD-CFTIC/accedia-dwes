@@ -137,7 +137,8 @@ Es un chat aparte de los de sesión. Sirve para decidir el plan; no prepara mate
 |---|---|
 | **Drive** (`Entorno servidor 2DAW`) | Guías, actividades, soluciones y zips de cada sesión |
 | **Repositorio** (`accedia-dwes`) | Esta guía, `planificacion.md`, `cambios.md`, `seguimiento.csv` y `herramientas/` |
-| **Proyecto de Claude** | Instrucciones y la programación didáctica en PDF |
+| **Drive** (`Programacion_Didactica_DWES_2026-27.docx`) | La programación didáctica del módulo: unidades, horas y criterios |
+| **Proyecto de Claude** | Instrucciones y las guías modelo de UD03 |
 
 **Regla del repositorio:** no se suben soluciones ni datos de alumnos.
 
