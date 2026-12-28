@@ -5,10 +5,10 @@ Este documento recoge cómo trabajamos para preparar el material de la asignatur
 ## 1. Contexto
 
 - **Módulo:** Desarrollo Web en Entorno Servidor (0613). CFGS Desarrollo de Aplicaciones Web, 2.º curso.
-- **Centro:** ACCEDIA (PROEDUCA), Madrid. Presencial. Curso 2026/27. 12 alumnos.
+- **Centro:** ACCEDIA, Madrid. Presencial. Curso 2026/27. 12 alumnos.
 - **Horario:** lunes, miércoles, jueves y viernes, 2 h cada día (8 h a la semana).
 - **Evaluaciones:** 2.
-- **Tecnología:** Java 21, Maven, IntelliJ (Windows 11). GroupId `es.accedia`, paquetes `es.accedia.*`.
+- **Tecnología:** Java 21, Maven, IntelliJ (Windows 11). GroupId `es.accedia`, paquetes `es.accedia.*`. Spring Boot 4.2.0, puerto 8081.
 - **Alumnado:** saben algo de Java del curso anterior, pero hay que reexplicar y afianzar. Nada se da por sabido sin un repaso breve.
 - **Punto de partida:** un primer material, generado sin supervisar, resultó denso, difícil de seguir y con ejemplos sin sentido. Todo lo que sigue existe para evitarlo.
 
@@ -98,19 +98,38 @@ Entorno servidor 2DAW/
 
 ## 7. Cómo es cada chat de sesión
 
-1. **Entrada.** Se lee esta guía, `planificacion.md`, `seguimiento.csv` y `cambios.md`.
+1. **Entrada.** Se lee esta guía, `estilo.md`, `planificacion.md`, `seguimiento.csv` y `cambios.md`. Antes de redactar cualquier guía, actividad o solución, se contrasta con las guías modelo que cita `estilo.md`, y al terminar se pasa su lista final.
 2. **Resumen corto:** qué se vio, qué queda pendiente y qué toca hoy. Se espera la confirmación del profesor antes de preparar nada.
 3. **Planteamiento** de la sesión: objetivo didáctico, reparto de las horas y ejemplo propuesto. Si hay varias opciones (nombres, ejemplos, estructura), se proponen pocas y bien distintas, y se recomienda una.
 4. **Entrega por partes**, esperando el visto bueno en cada una, en el orden de uso en clase y con el material que haya fijado el planteamiento: por ejemplo, guía, su zip, actividad, solución y su zip.
 5. **Cierre.** Se actualiza `seguimiento.csv`, se anota en `cambios.md` cualquier reordenación con su motivo y se confirma qué falta.
 
+### Chat de planificación
+
+Es un chat aparte de los de sesión. Sirve para decidir el plan; no prepara material.
+
+1. **Entrada.** Se lee esta guía, `estilo.md`, `planificacion.md`, `seguimiento.csv` y `cambios.md`, y se mira el Drive para comprobar qué material existe. El Drive no dice si una sesión se impartió: eso lo confirma el profesor.
+2. **Datos del profesor.** Qué se ha impartido de verdad, las horas que quedan y el calendario.
+3. **Propuesta.** Se propone el reajuste (sesiones, temas, orden) con pocas opciones y una recomendada. Se espera la confirmación.
+4. **Salida.** Se actualizan `planificacion.md` (una fila por sesión: fecha, tema, concepto, ejemplo y actividad) y `cambios.md` (cada reordenación con su motivo). No se toca el Drive ni se prepara material.
+
+### Material preparado por adelantado
+
+- Lo preparado antes de impartirse figura en `seguimiento.csv` con estado `Borrador` e `impartida = No`. Pasa a `Definitivo` cuando se imparte, ajustado si hizo falta.
+- Se guarda en el Drive privado «Accedia · Profesor», con la misma estructura de unidad y sesión que en la carpeta de los alumnos, para que el chat siguiente pueda leer su código.
+- Pasa a la carpeta de los alumnos solo cuando el profesor lo pide, y se renombra si la fecha ha cambiado.
+- Cada chat de sesión parte del código de la sesión anterior, preparada o impartida, y lo lee del Drive.
+- Si una sesión se mueve o cambia, se vuelve al chat de planificación.
+
 ## 8. Forma de trabajar con el profesor
 
 - **Un paso confirmado a la vez.** Se avisa antes de empezar algo grande.
 - **No se regenera ni se rehace un entregable sin orden explícita.** Si se detecta un fallo en algo ya entregado, se avisa y se espera.
+- **No se hace más de lo que se pide.**
 - Las respuestas son **concisas y directas**.
 - **Sustituir un fichero en Drive** significa subir el nuevo y enviar el antiguo a la papelera, porque Drive no permite cambiar el contenido de un fichero ya subido.
 - Los ficheros nuevos se suben a Drive y a Moodle solo cuando el profesor lo pide.
+- **Commit y push** solo después de que el profesor apruebe un mensaje de una línea. Sin líneas de atribución. El autor es su cuenta de GitHub (Jesús Domínguez Rico, `331200745+JD-CFTIC@users.noreply.github.com`).
 
 ## 9. Qué va en cada sitio
 
@@ -127,6 +146,7 @@ Entorno servidor 2DAW/
 | Archivo | Para qué sirve | Cuándo cambia |
 |---|---|---|
 | `guia-de-trabajo.md` | Método y reglas (este documento) | Pocas veces |
+| `estilo.md` | Cómo suenan y se ven las guías, actividades y soluciones; lista final de comprobación | Cuando se afina el estilo |
 | `planificacion.md` | Plan de la unidad: horas, sesiones, criterios | Si cambia el plan |
 | `seguimiento.csv` | Una fila por sesión: tema, estado del material, impartida o no | Cada semana |
 | `cambios.md` | Reordenaciones y decisiones, con su motivo | Cuando algo se mueve |
