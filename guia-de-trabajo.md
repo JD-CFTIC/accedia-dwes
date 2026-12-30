@@ -109,7 +109,7 @@ Entorno servidor 2DAW/
 
 Es un chat aparte de los de sesión. Sirve para decidir el plan; no prepara material.
 
-1. **Entrada.** Se lee esta guía, `estilo.md`, `planificacion.md`, `seguimiento.csv` y `cambios.md`, y se mira el Drive para comprobar qué material existe. El Drive no dice si una sesión se impartió: eso lo confirma el profesor.
+1. **Entrada.** Se lee esta guía, `estilo.md`, `planificacion.md`, `seguimiento.csv` y `cambios.md`, además de la programación didáctica y el calendario del Drive de profesor (apartado 9), y se mira el Drive para comprobar qué material existe. El Drive no dice si una sesión se impartió: eso lo confirma el profesor.
 2. **Datos del profesor.** Qué se ha impartido de verdad, las horas que quedan y el calendario.
 3. **Propuesta.** Se propone el reajuste (sesiones, temas, orden) con pocas opciones y una recomendada. Se espera la confirmación.
 4. **Salida.** Se actualizan `planificacion.md` (una fila por sesión: fecha, tema, concepto, ejemplo y actividad) y `cambios.md` (cada reordenación con su motivo). No se toca el Drive ni se prepara material.
@@ -139,6 +139,7 @@ Es un chat aparte de los de sesión. Sirve para decidir el plan; no prepara mate
 | **Drive** (`Entorno servidor 2DAW`) | Guías, actividades, soluciones y zips de cada sesión |
 | **Repositorio** (`accedia-dwes`) | Esta guía, `planificacion.md`, `cambios.md`, `seguimiento.csv` y `herramientas/` |
 | **Drive de profesor**, carpeta `Programación didáctica` (`Programacion_Didactica_DWES_2026-27.docx`) | La programación didáctica del módulo: unidades, horas y criterios |
+| **Drive de profesor**, carpeta `Accedia · Profesor/Calendario` (`Calendario_GS_2026-27.md` y el PDF oficial) | El calendario del curso: festivos, exámenes, evaluaciones y FFE. Se lee el `.md`; el PDF es la fuente para contrastar |
 | **Proyecto de Claude** | Instrucciones y las guías modelo de UD03 |
 
 **Regla del repositorio:** no se suben soluciones ni datos de alumnos.
