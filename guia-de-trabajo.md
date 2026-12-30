@@ -139,7 +139,7 @@ Es un chat aparte de los de sesión. Sirve para decidir el plan; no prepara mate
 | **Drive** (`Entorno servidor 2DAW`) | Guías, actividades, soluciones y zips de cada sesión |
 | **Repositorio** (`accedia-dwes`) | Esta guía, `planificacion.md`, `cambios.md`, `seguimiento.csv` y `herramientas/` |
 | **Drive de profesor**, carpeta `Programación didáctica` (`Programacion_Didactica_DWES_2026-27.docx`) | La programación didáctica del módulo: unidades, horas y criterios |
-| **Drive de profesor**, carpeta `Programación didáctica` (`Resultados_de_aprendizaje_0613_Entorno_servidor_2DAW_Alexia.md`) | Los 9 resultados de aprendizaje del módulo, tal como constan en Alexia. Van sin numerar; se asume el orden oficial, pendiente de confirmar en Alexia |
+| **Drive de profesor**, carpeta `Programación didáctica` (`Resultados_de_aprendizaje_0613_Entorno_servidor_2DAW_Alexia.md`) | Los 9 resultados de aprendizaje del módulo, tal como constan en Alexia. **Son los vigentes y prevalecen sobre la programación didáctica**, que tiene otra redacción en RA6 a RA9 (la de RA7 describe algo distinto). Van sin numerar, pero el orden coincide con el de la programación: RA1 a RA9. Los pesos por RA de la programación están pendientes de revisar |
 | **Drive de profesor**, carpeta `Accedia · Profesor/Calendario` (`Calendario_GS_2026-27.md` y el PDF oficial) | El calendario del curso: festivos, exámenes, evaluaciones y FFE. Se lee el `.md`; el PDF es la fuente para contrastar |
 | **Proyecto de Claude** | Instrucciones y las guías modelo de UD03 |
 
