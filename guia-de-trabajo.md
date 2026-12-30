@@ -64,7 +64,8 @@ Estructura en Drive:
 
 ```
 Entorno servidor 2DAW/
-├── Teoría (temas)/
+├── Teoría/
+├── Programación didáctica/
 └── UD03_Spring_Core/
     ├── S01_Cafeteria_20261111/
     ├── S02_Entregas_20261112/
@@ -137,7 +138,7 @@ Es un chat aparte de los de sesión. Sirve para decidir el plan; no prepara mate
 |---|---|
 | **Drive** (`Entorno servidor 2DAW`) | Guías, actividades, soluciones y zips de cada sesión |
 | **Repositorio** (`accedia-dwes`) | Esta guía, `planificacion.md`, `cambios.md`, `seguimiento.csv` y `herramientas/` |
-| **Drive** (`Programacion_Didactica_DWES_2026-27.docx`) | La programación didáctica del módulo: unidades, horas y criterios |
+| **Drive de profesor**, carpeta `Programación didáctica` (`Programacion_Didactica_DWES_2026-27.docx`) | La programación didáctica del módulo: unidades, horas y criterios |
 | **Proyecto de Claude** | Instrucciones y las guías modelo de UD03 |
 
 **Regla del repositorio:** no se suben soluciones ni datos de alumnos.
