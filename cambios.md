@@ -2,6 +2,30 @@
 
 Aquí se anota cada reordenación o decisión que cambia el plan, con su motivo. El plan vigente está en `planificacion.md` y el estado de cada sesión, en `seguimiento.csv`. Las entradas van de la más reciente a la más antigua.
 
+## 2027-01-01
+
+### Plan del resto del curso, del 11 de enero al 11 de marzo
+- **Qué cambia:** 33 sesiones (66 h): UD04 (16 h desde enero), UD05 (26 h, en dos partes), UD06 (10 h), UD07 (2 h), UD08 (4 h) y 8 h de repaso. Mucho API REST con Postman y Swagger; PostgreSQL en Supabase, en clase y en las pruebas; MongoDB en dos sesiones. Tres prácticas evaluables (22 ene, 19 feb y 4 mar), Prueba 1 el 8 feb y Prueba 2 en la semana de exámenes.
+- **Motivo:** quedan unas 199 h de programación para 66 h de clase. Se prioriza API REST y se cubren los nueve RA de Alexia, que prevalecen sobre la programación. Supabase no está bloqueado en el aula (comprobado con un alumno antes de Navidad).
+
+### Talleres en lugar de guía cuando no hay concepto nuevo
+- **Qué cambia:** el 4 feb y el 8 mar los alumnos trabajan solos sobre un enunciado, con puntos de control en Postman; no puntúan.
+- **Motivo:** sin concepto nuevo, la guía quita tiempo de práctica.
+
+### La sesión del 11 de enero cierra la UD04 parte 1
+- **Qué cambia:** es la S07 de `UD04_Spring_Boot_Parte1`; la parte 2 va de S08 a S14.
+- **Motivo:** retoma lo pendiente de antes de Navidad (Thymeleaf y formulario con `@PostMapping`), y la parte 2 empieza con REST. La parte 2 ya no incluye el cliente web de las bicicletas ni una prueba propia de la unidad.
+
+### Pendiente de corregir en la programación didáctica
+- **Qué cambia:** `@Service`, `@Repository` y `@Autowired` figuran en UD03 y se vieron en UD04; se quitan UD09 (Express) y UD10 (Express con MongoDB); UD07 y UD08 (MongoDB) se reducen; la base de datos relacional es PostgreSQL en Supabase; las «Actividades individuales» pasan a ser Prácticas evaluables 1, 2 y 3, con otros contenidos; no hay recuperación tras cada evaluación, sino en la ordinaria.
+- **Motivo:** que la programación refleje lo que se imparte. Los pesos por RA siguen pendientes de revisar.
+
+## 2026-12-21
+
+### UD04: S05 y S06 reajustadas; el formulario pasa a enero
+- **Qué cambia:** S05 (vie 18 dic) fue `@Controller` con Thymeleaf, explicada por el profesor y sin actividad. La actividad, con las salas de ensayo, se hizo en S06 (lun 21 dic). El formulario con `@PostMapping` y los controladores REST quedan para enero.
+- **Motivo:** poca asistencia el 18 de diciembre.
+
 ## 2026-12-04
 
 ### UD04: S03 y S04 se dedican a repasar; el controlador pasa a enero

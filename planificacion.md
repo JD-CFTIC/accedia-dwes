@@ -59,7 +59,7 @@ La nota de la UD03 es un 80 % de examen (parte escrita y práctica) y un 20 % de
 
 ## UD04. Spring Boot
 
-**Horas:** 27 en la programación (contenidos: qué es Spring Boot, Maven y dependencias, controladores REST, endpoints RESTful). **Reparto:** parte 1, 8 horas antes de Navidad (S01 a S04); parte 2, 19 horas después de las vacaciones. **Hilo conductor:** el Club Pádel Sol (3 pistas, reservas de 1 hora de 10:00 a 21:00; reglas: nombre obligatorio, hora válida y pista libre). **Actividades:** en cada sesión los alumnos repiten lo que se ha mostrado con otro dominio, las salas de ensayo de música (3 salas, bloques de 1 hora por la tarde; reto: capacidad máxima de personas), con un punto de control por sesión.
+**Horas:** 27 en la programación (contenidos: qué es Spring Boot, Maven y dependencias, controladores REST, endpoints RESTful). **Reparto:** parte 1, 8 horas antes de Navidad (S01 a S04); de enero en adelante, 16 horas (la S07 de la parte 1 y la parte 2, ver «De enero a marzo»). **Hilo conductor:** el Club Pádel Sol (3 pistas, reservas de 1 hora de 10:00 a 21:00; reglas: nombre obligatorio, hora válida y pista libre). **Actividades:** en cada sesión los alumnos repiten lo que se ha mostrado con otro dominio, las salas de ensayo de música (3 salas, bloques de 1 hora por la tarde; reto: capacidad máxima de personas), con un punto de control por sesión.
 
 ### Parte 1: antes de Navidad
 
@@ -82,11 +82,87 @@ S03 y S04 se dedicaron a repasar `@Autowired` y la separación entre servicio y 
 
 Si S04 va justa, el mensaje de error pasa a enero. Si S01 queda densa, `@Repository` pasa a S02, que ya lo lleva.
 
-### Parte 2: después de Navidad (19 h)
+### Parte 2: después de Navidad
 
-Controladores REST (`@RestController`, que une `@Controller` y `@ResponseBody`), `@PostMapping` con JSON, `@PathVariable`, `@RequestBody`, PUT y DELETE, códigos HTTP y errores, el cliente web de S10 sobre la API, un proyecto de API completo y la prueba final de la unidad.
+La detalla el apartado «De enero a marzo». La sesión del lun 11 ene (S07) cierra la parte 1; la parte 2, de controladores REST, va de S08 a S14.
 
-**Carpetas en Drive:** `UD04_Spring_Boot_Parte1` y `UD04_Spring_Boot_Parte2`. La numeración de sesiones continúa dentro de la unidad (la parte 2 empieza en S05).
+**Carpetas en Drive:** `UD04_Spring_Boot_Parte1` y `UD04_Spring_Boot_Parte2`. La numeración de sesiones continúa dentro de la unidad.
+
+## De enero a marzo
+
+Del 11 ene al 11 mar: 33 sesiones, 66 h. Festivos: 12 y 15 feb. El 26 ene (martes, PRL) no afecta al módulo. Los exámenes de la 2.ª evaluación son el 12, 15 y 16 mar; la FFE empieza el 30 mar.
+
+**Enfoque:** mucho API REST con Postman y Swagger; PostgreSQL en Supabase, en clase y en las pruebas; MongoDB en dos sesiones, a través de REST.
+
+**Formato:** en una sesión normal el profesor explica la guía (pádel) y los alumnos hacen la actividad (salas de ensayo) en las mismas 2 h; si queda densa, la actividad pasa a la siguiente. En un **taller** no hay guía ni concepto nuevo: trabajan solos, con puntos de control en Postman, y no puntúa. La **práctica evaluable** es individual, en clase y sin guía. La **prueba** es un examen. En `Ejemplo` y `Actividad`, «salas» son las salas de ensayo y «–» indica que no hay.
+
+**RA:** los de Alexia, numerados en el orden de su documento. Los pesos por RA de la programación siguen pendientes de revisar.
+
+| N.º | Fecha | Carpeta y sesión | Tema | Concepto | Ejemplo | Actividad | RA |
+|---|---|---|---|---|---|---|---|
+| 1 | lun 11 ene | UD04 P1 · S07 | Repaso de Boot, Thymeleaf y formulario | `@PostMapping` de formulario; arquitecturas web | pádel | salas | 1, 2, 3, 5, 8 |
+| 2 | mié 13 ene | UD04 P2 · S08 | GET y Postman | `@RestController`, `@PathVariable` | pádel | salas | 5, 7 |
+| 3 | jue 14 ene | UD04 P2 · S09 | POST, PUT y DELETE | `@RequestBody` y JSON | pádel | salas | 5, 7 |
+| 4 | vie 15 ene | UD04 P2 · S10 | Búsquedas y filtros | `@RequestParam` | pádel | salas | 5, 7 |
+| 5 | lun 18 ene | UD04 P2 · S11 | Códigos HTTP y errores | `ResponseEntity`, `@RestControllerAdvice` | pádel | salas | 7 |
+| 6 | mié 20 ene | UD04 P2 · S12 | DTO y validación | DTO, validación de entrada | pádel | salas | 5, 7 |
+| 7 | jue 21 ene | UD04 P2 · S13 | Swagger y ensayo general | `@Operation`, `@ApiResponse` | pádel | API completa pequeña, como ensayo | 7 |
+| 8 | vie 22 ene | UD04 P2 · S14 | Práctica evaluable 1: API REST | – | – | Práctica evaluable | 5, 7 |
+| 9 | lun 25 ene | UD05 P1 · S01 | Proyecto y conexión | Supabase; contraseña fuera del código | pádel | salas | 6 |
+| 10 | mié 27 ene | UD05 P1 · S02 | Entidades | JPA, `@Entity` | pádel | salas | 6 |
+| 11 | jue 28 ene | UD05 P1 · S03 | API CRUD con base de datos | `JpaRepository` | pádel | salas | 6, 7 |
+| 12 | vie 29 ene | UD05 P1 · S04 | Endpoints de búsqueda | `@Query` | pádel | salas | 6, 7 |
+| 13 | lun 1 feb | UD05 P1 · S05 | Relaciones | Rutas anidadas y JSON | pádel | salas | 6, 7 |
+| 14 | mié 3 feb | UD05 P1 · S06 | Transacciones y conflictos | `@Transactional`, 409 | pádel | salas | 6 |
+| 15 | jue 4 feb | UD05 P1 · S07 | Taller: API completa con Supabase | Ninguno nuevo | – | Salas, sobre un proyecto a medias | 5, 6, 7 |
+| 16 | vie 5 feb | UD05 P1 · S08 | Repaso | Ninguno nuevo | – | Ejercicios de repaso | 5, 6, 7 |
+| 17 | lun 8 feb | UD05 P1 · S09 | Prueba 1 | – | – | Prueba | 1, 5, 6, 7, 8 |
+| 18 | mié 10 feb | UD06 · S01 | Proteger la API | Spring Security | pádel | salas | 4, 6 |
+| 19 | jue 11 feb | UD06 · S02 | Registro de usuarios | BCrypt | pádel | salas | 4, 6 |
+| 20 | mié 17 feb | UD06 · S03 | Autorización | Roles | pádel | salas | 4, 6 |
+| 21 | jue 18 feb | UD06 · S04 | Autenticación con token | JWT en Postman y Swagger | pádel | salas | 4, 7 |
+| 22 | vie 19 feb | UD06 · S05 | Práctica evaluable 2: API protegida | – | – | Práctica evaluable | 4, 6, 7 |
+| 23 | lun 22 feb | UD05 P2 · S10 | Listados grandes | Paginación y ordenación | pádel | salas | 6, 7 |
+| 24 | mié 24 feb | UD05 P2 · S11 | Probar la API | Pruebas automáticas en Postman | pádel | salas | 7 |
+| 25 | jue 25 feb | UD05 P2 · S12 | Consumir una API externa | Cliente HTTP desde Spring | pádel | salas | 7, 9 |
+| 26 | vie 26 feb | UD05 P2 · S13 | API híbrida | Combinar fuentes; estadísticas | pádel | salas | 9 |
+| 27 | lun 1 mar | UD07 · S01 | MongoDB | Documentos y CRUD | pádel | salas | 6, 9 |
+| 28 | mié 3 mar | UD08 · S01 | API REST sobre MongoDB | `MongoRepository` | pádel | salas | 6, 7, 9 |
+| 29 | jue 4 mar | UD08 · S02 | Práctica evaluable 3: PostgreSQL y MongoDB | – | – | Práctica evaluable | 6, 7, 9 |
+| 30 | vie 5 mar | Repaso_2EV · S01 | Colchón | Ninguno nuevo | – | Lo que quede pendiente | – |
+| 31 | lun 8 mar | Repaso_2EV · S02 | Taller: API completa de principio a fin | Ninguno nuevo | – | Dominio nuevo, con requisitos sin anotaciones | 5, 6, 7, 9 |
+| 32 | mié 10 mar | Repaso_2EV · S03 | Repaso | Ninguno nuevo | – | Ejercicios de repaso | 4, 6, 7, 9 |
+| 33 | jue 11 mar | Repaso_2EV · S04 | Simulacro de la Prueba 2 | Ninguno nuevo | – | Simulacro | 4, 6, 7, 9 |
+| – | 12, 15 o 16 mar | – | Prueba 2 | – | – | Prueba | 4, 6, 7, 9 |
+
+**Carpetas y unidades:** los números son los de la programación. La UD05 tiene dos partes porque sus sesiones 10 a 13 van después de Seguridad. `Repaso_2EV` reúne el colchón, el taller y el repaso final.
+
+| RA | Resumen | Evidencia principal |
+|---|---|---|
+| 1 | Arquitecturas y tecnologías | Test corto y Prueba 1 |
+| 2 | Código en lenguajes de marcas | Nota 1 (por confirmar) |
+| 3 | Estructuras embebidas | Nota 1 (por confirmar) |
+| 4 | Estado y autenticación | Nota 1 (por confirmar), Práctica 2 y Prueba 2 |
+| 5 | Separar presentación y lógica | Práctica 1 y Prueba 1 |
+| 6 | Acceso a datos y seguridad | Pruebas 1 y 2, Prácticas 2 y 3 |
+| 7 | Servicios web | Las tres prácticas y las dos pruebas |
+| 8 | Páginas dinámicas | Ejercicio de Thymeleaf en la Prueba 1 |
+| 9 | Aplicaciones híbridas | Práctica 3 y Prueba 2 |
+
+**Pruebas:**
+- **Prueba 1** (lun 8 feb): sesiones 1 a 15; incluye preguntas de RA1 y un ejercicio de Thymeleaf (RA8). El enunciado dice qué se puede consultar en internet.
+- **Prueba 2** (semana de exámenes): sesiones 18 a 28. En esa semana no hay recuperación: quien suspenda va a la evaluación ordinaria (31 may a 2 jun).
+- Lo ya aprobado en pruebas de 2026 libera materia.
+
+**Antes de la Prueba 1:** comprobar que los proyectos de Supabase de los alumnos no están en pausa (el plan gratuito los pausa tras una semana sin actividad).
+
+### Sesión del lun 18 ene: códigos HTTP y errores
+
+- **Problema:** la API del pádel responde 200 o 500 aunque la reserva sea incorrecta.
+- **Guía:** provocar los fallos en Postman (10 min); códigos 200, 201, 204, 400, 404 y 409 con `ResponseEntity` (20 min); excepciones propias y `@RestControllerAdvice` (25 min).
+- **Actividad (55 min):** salas de ensayo, con una tabla de caso y respuesta esperada. Reto: superar la capacidad de la sala y devolver el error en JSON con `codigo` y `mensaje`.
+- **Puesta en común:** 10 min.
+- **Si va densa:** `@RestControllerAdvice` va hecho en el zip de partida y solo añaden el caso 409.
 
 ## Ideas para más adelante
 
@@ -99,5 +175,7 @@ Controladores REST (`@RestController`, que une `@Controller` y `@ResponseBody`),
 - Confirmar el plan de las sesiones S04 a S09.
 - Qué actividad lleva cada una de S07 a S09.
 - Fecha de cierre de la 1.ª evaluación.
-- `@Service` (S01 de UD04, lun 30 nov), `@Repository` y `@Autowired` (S02, con repaso en S03 y S04) se ven en UD04. La programación didáctica los lista en UD03: hay que corregirla.
-- Reparto del resto de unidades del módulo.
+- Día de la Prueba 2: 12, 15 o 16 de marzo (propuesto el viernes 12), y confirmar que DWES tiene hueco oficial esa semana.
+- Confirmar que la Nota 1 cuenta para los RA 2, 3 y 4.
+- Revisar los pesos por RA de la programación.
+- Corregir la programación didáctica (ver `cambios.md`, 2027-01-01).
