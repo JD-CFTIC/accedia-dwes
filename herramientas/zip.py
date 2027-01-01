@@ -150,7 +150,7 @@ for proyecto, etapa in cfg["proyectos"].items():
     (base / "pom.xml").write_text(pom, encoding="utf-8")
     for f in sorted((raiz / "limpio" / etapa).glob("*.java")):
         lineas = f.read_text(encoding="utf-8").split("\n")
-        i = next(k for k, l in enumerate(lineas) if l.startswith(("@Component", "@Service", "@Repository", "@SpringBootApplication", "public ")))
+        i = next(k for k, l in enumerate(lineas) if l.startswith(("@Component", "@Controller", "@RestController", "@Service", "@Repository", "@SpringBootApplication", "public ")))
         texto = doc_de(f.stem, etapa)
         if texto is None:
             raise SystemExit(f"Falta el comentario de {f.stem} en la etapa {etapa}")
